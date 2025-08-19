@@ -783,6 +783,10 @@ OQS_STATUS oqs_deserialize_lms_key(OQS_SIG_STFL_SECRET_KEY *sk, const uint8_t *s
 		lms_key_data->aux_data = lms_aux;
 		lms_key_data->len_aux_data = aux_buf_len;
 	}
+	else{
+		lms_key_data->len_aux_data = 0;
+		lms_key_data->aux_data =  NULL;
+	}
 
 	sk->context = context;
 	sk->secret_key_data = lms_key_data;
